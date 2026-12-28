@@ -1,0 +1,12 @@
+# Личное и временное сюда не попадает
+dannye/
+oshibki/
+zapisi/
+podschet/
+nabor*.zip
+*.mp4
+*.mkv
+*.log
+*.pdb
+__pycache__/
+build/
