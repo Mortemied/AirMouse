@@ -11,6 +11,7 @@ notes.json: {"ru": "...", "en": "..."}.
 слиянием: squash и rebase меняют номер коммита.
 """
 import argparse
+import concurrent.futures
 import datetime
 import gzip
 import hashlib
@@ -20,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 import zlib
 from pathlib import Path
@@ -73,12 +75,22 @@ def look_in_text(name, text, words, found):
 
 def scan(name, data, words, found, depth=0):
     """Ищет личное внутри файла, в том числе в архивах."""
-    for text in views(data):
-        look_in_text(name, text, words, found)
+    if data[257:262] != b"ustar":  # в tar каждый файл смотрим отдельно
+        for text in views(data):
+            look_in_text(name, text, words, found)
     packed = data[:2] == b"\x1f\x8b"
     archive = zipfile.is_zipfile(io.BytesIO(data))
-    if data.startswith(PACKED) or data[257:262] == b"ustar":
+    if data.startswith(PACKED):
         found.add(f"{name}: такой архив не умею проверять")
+    elif data[257:262] == b"ustar":
+        try:
+            with tarfile.open(fileobj=io.BytesIO(data)) as t:
+                for item in t:
+                    names(name + "!" + item.name, item.name, words, found)
+                    if item.isfile() and depth < 3:
+                        scan(name + "!" + item.name, t.extractfile(item).read(), words, found, depth + 1)
+        except (OSError, tarfile.TarError) as e:
+            found.add(f"{name}: архив не открылся: {e}")
     elif depth >= 3 and (packed or archive):
         found.add(f"{name}: слишком много архивов друг в друге")
     elif packed:
@@ -104,6 +116,14 @@ def names(shown, path, words, found):
     look_in_text(shown + " (имя)", path, words, found)
 
 
+def look(folder, path, words):
+    found = set()
+    rel = path.relative_to(folder).as_posix()
+    names(rel, rel, words, found)
+    scan(rel, path.read_bytes(), words, found)
+    return found
+
+
 def check(folder, words, allowed):
     """allowed: файлы, которые человек или Claude уже посмотрел сам.
 
@@ -112,15 +132,18 @@ def check(folder, words, allowed):
     """
     bad = set()
     seen = set()
+    files = [p for part in ("program", "src") for p in sorted((folder / part).rglob("*"))
+             if p.is_file() and not p.is_symlink()]
+    files.sort(key=lambda p: -p.stat().st_size)
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        done = dict(zip(files, pool.map(look, [folder] * len(files), files, [words] * len(files))))
     for part in ("program", "src"):
         for path in sorted((folder / part).rglob("*")):
             rel = path.relative_to(folder).as_posix()
             if path.is_symlink():
                 bad.add(f"{rel}: ссылка")
             elif path.is_file():
-                found = set()
-                names(rel, rel, words, found)
-                scan(rel, path.read_bytes(), words, found)
+                found = done[path]
                 if LOOK.search(rel):
                     found.add(f"{rel}: посмотрите сами и добавьте --allow")
                 if rel in allowed:
