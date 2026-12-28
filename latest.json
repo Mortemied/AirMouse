@@ -1,0 +1,196 @@
+{
+ "version": "17.0",
+ "date": "2026-12-28",
+ "ref": "0972406807fdd3486a03f5759bebcc5b43a3d320",
+ "notes": {
+  "ru": "Первый открытый выпуск AirMouse. Курсор, щелчки, перетаскивание и прокрутка одной рукой через любую камеру. Взгляд по желанию: программа смотрит на сами глаза. Щелчки узнаются и когда ладонь повёрнута боком. Русский и английский языки. Обновление кнопкой в настройках.",
+  "en": "First public release of AirMouse. Move the cursor, click, drag and scroll with one hand and any camera. Optional gaze control that looks at the eyes themselves. Clicks are recognized even when your palm is turned sideways. English and Russian. Update from Settings."
+ },
+ "files": [
+  {
+   "path": "AirMouse.exe",
+   "size": 24198144,
+   "sha256": "bd67d3a3f6acbd5b1a0b9638b97336595036a2392b80627c304d682e61150941"
+  },
+  {
+   "path": "LITSENZII.txt",
+   "size": 1883596,
+   "sha256": "6c8721bc904307b4d271ccf54f6d53afb2d8595faf57fd21860d4063f919c6b2"
+  },
+  {
+   "path": "PROCHTI.txt",
+   "size": 14383,
+   "sha256": "2c12a1bf825fb194e8056bc325dd8e186a0ea5d2b980e2ef86e49d5f8ecd8537"
+  },
+  {
+   "path": "README.txt",
+   "size": 8853,
+   "sha256": "ca9f703d408410c8bdabebe66bfb30629368123545b2bd89aad26191b97668d3"
+  },
+  {
+   "path": "adb/LICENSE.txt",
+   "size": 11387,
+   "sha256": "01c12035bf35af37241298dc7ad538eb2a07e5c940437bc6876feeaa9d1951d0"
+  },
+  {
+   "path": "adb/scrcpy-server",
+   "size": 734678,
+   "sha256": "24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56"
+  },
+  {
+   "path": "avcodec-61.dll",
+   "size": 1645056,
+   "sha256": "5e2440c0b27894f7d903a1dd854b129b7016db9e2f4e6b1d3142de722708f1d0"
+  },
+  {
+   "path": "avutil-59.dll",
+   "size": 1009664,
+   "sha256": "126620b8344f1dc34a0c0c5b7139f484c310278c1e7e9a7ffa3f0aaf9f2dc58b"
+  },
+  {
+   "path": "dxcompiler.dll",
+   "size": 17951808,
+   "sha256": "b86a738ece4c05dbe2d9bbb29668a2ccb28a0740773c9b027cdc61e8d07b4d75"
+  },
+  {
+   "path": "face_landmarker.task",
+   "size": 3758596,
+   "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  {
+   "path": "hand_landmarker.task",
+   "size": 7819105,
+   "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+  },
+  {
+   "path": "libmediapipe.dll",
+   "size": 69504000,
+   "sha256": "fdc0d37736b85c7c4646b3c2e223c06c7e70eb6371afbcecf3928ffacfe4cf63"
+  },
+  {
+   "path": "libwinpthread-1.dll",
+   "size": 324451,
+   "sha256": "fc9f14551f6609dd51801daec2c194579d35345551ef84fe465cbdb3339c2a6f"
+  },
+  {
+   "path": "web/app.js",
+   "size": 51883,
+   "sha256": "d08c9a28c35f8741460956a24efa4c254aaad6a99e1eba053cb272ac81f98562"
+  },
+  {
+   "path": "web/en.json",
+   "size": 52297,
+   "sha256": "7d867b493bf6a4e4ac93bd643cb276c70866ac5daa21366afbd028fe6af281c9"
+  },
+  {
+   "path": "web/golos-LICENSE.txt",
+   "size": 4394,
+   "sha256": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c"
+  },
+  {
+   "path": "web/golos-la.woff2",
+   "size": 40248,
+   "sha256": "8ef88b92d4c02eba29d8cbd5f6a53b55a6cb80628289533ba5679a4cf8a43a38"
+  },
+  {
+   "path": "web/golos-ru.woff2",
+   "size": 21272,
+   "sha256": "5ab534dc635bcc0a6631c3d09e696a4f640f2f5a09d663c7f2f21514a3ba5fd1"
+  },
+  {
+   "path": "web/index.html",
+   "size": 18221,
+   "sha256": "a8ace362adf9310510abd8af766d0e341df444aa1dbabb8e0f0dfb1db560612e"
+  },
+  {
+   "path": "web/kalibr.js",
+   "size": 23816,
+   "sha256": "3201cfed76164df669dd28bd2c06769c8399fd83529fdcef9ef63c8e8be6f3db"
+  },
+  {
+   "path": "web/kist.js",
+   "size": 1234,
+   "sha256": "ee5fe51a024c9476f9e838efe11789db9b5156f8374b23e7c96d3477883b2cb2"
+  },
+  {
+   "path": "web/kisti/LICENSE.txt",
+   "size": 1094,
+   "sha256": "0ef0c87e8ffdd0681f332dc3b39f284dee2166d1f853fabc3853884fe81a6f30"
+  },
+  {
+   "path": "web/kisti/both.webp",
+   "size": 103232,
+   "sha256": "737954513d72adbb024c4433f5652c13c6f1a91fa07c68d7aa90d3f5500c074e"
+  },
+  {
+   "path": "web/kisti/fist.webp",
+   "size": 102074,
+   "sha256": "ab7e7a649a9380f3660712cdb19f4b40582cbd581bafe489f3de488c540f8277"
+  },
+  {
+   "path": "web/kisti/left.webp",
+   "size": 109882,
+   "sha256": "f75c8c84974e37514b776a0dd741ea36941e9d0c5714e92846618acdc2e1b519"
+  },
+  {
+   "path": "web/kisti/one.webp",
+   "size": 111946,
+   "sha256": "80ae5b95ddf135be9480f7b10d6770da82733f547567428d6dc3bd75fbe4c07a"
+  },
+  {
+   "path": "web/kisti/right.webp",
+   "size": 113220,
+   "sha256": "74545bd19c123d3e99a9317598998a6979166643907658680dc11d389890ab30"
+  },
+  {
+   "path": "web/kisti/two.webp",
+   "size": 118384,
+   "sha256": "de36c54e7d6b745c0d12ac94617c9bd2f09efdad4a3f78e5529d7bcc9039bb56"
+  },
+  {
+   "path": "web/kisti/wheel.webp",
+   "size": 109536,
+   "sha256": "eb694a5e5a54a39ab29b8b79941146f8b2e31ed86b199fa6d2b8b76ceca9a76e"
+  },
+  {
+   "path": "web/mesto.js",
+   "size": 6596,
+   "sha256": "08a94475eff288bb9d9c0bbba57159d6155d0216907d00d4a420ae2e9bc722a0"
+  },
+  {
+   "path": "web/risunki.js",
+   "size": 5781,
+   "sha256": "0eb69560e620b26e711135d7c6c576167d7bcfdd9a0755ab22fbf5063e3760b9"
+  },
+  {
+   "path": "web/scena.js",
+   "size": 5560,
+   "sha256": "1e70ce5a4130af145bbeceee1633de461d38837f3110efee7096d8413524f2cf"
+  },
+  {
+   "path": "web/style.css",
+   "size": 29517,
+   "sha256": "60eb3e7a361d7ab0c8ef9cbd6cda39eca90f41712c44327c5077f32bbe5a83d7"
+  },
+  {
+   "path": "web/yazyk.js",
+   "size": 3196,
+   "sha256": "f702a05a2f129689675fafe00d47c3b4fad7d5af6aef8fc9d9df5d4a7c02b8c8"
+  },
+  {
+   "path": "web/znachki-LICENSE.txt",
+   "size": 3208,
+   "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  },
+  {
+   "path": "web/znachki.js",
+   "size": 4479,
+   "sha256": "a438fbfad1b6dd9044e1954f73d130fbd9d91e7eb3506ced273ba7c6a5089cf6"
+  },
+  {
+   "path": "web/znachok.svg",
+   "size": 8205,
+   "sha256": "ebcea31d2dee471d658fe0638656027d13982455da6c3c64f74ad4bdd61af582"
+  }
+ ]
+}

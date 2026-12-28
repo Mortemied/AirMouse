@@ -1,0 +1,30 @@
+--- a/modules/videoio/src/cap_msmf.cpp
++++ b/modules/videoio/src/cap_msmf.cpp
+@@ -2,6 +2,8 @@
+ // It is subject to the license terms in the LICENSE file found in the top-level directory
+ // of this distribution and at http://opencv.org/license.html
+ 
++#undef HAVE_MSMF_DXVA
++#define STRSAFE_NO_DEPRECATE
+ #include "precomp.hpp"
+ /*
+    Media Foundation-based Video Capturing module is based on
+@@ -153,7 +155,8 @@
+         return p->QueryInterface(__uuidof(U), reinterpret_cast<void**>((T**)&lp));
+     }
+ private:
+-    _COM_SMARTPTR_TYPEDEF(T, __uuidof(T));
++    static const IID& own_iid() { return __uuidof(T); }
++    typedef _com_ptr_t<_com_IIID_getter<T, &ComPtr<T>::own_iid>> TPtr;
+     TPtr p;
+ };
+ 
+@@ -1321,7 +1324,7 @@
+         if (!s)
+             return false;
+ 
+-        succeeded = SUCCEEDED(MFCreateMFByteStreamOnStream(s, &byteStream));
++        succeeded = false;
+         if (!succeeded)
+             return false;
+         if (!SUCCEEDED(MFStartup(MF_VERSION)))
