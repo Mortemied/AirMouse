@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111315"><title>AirMouse</title><link rel="stylesheet" href="style.css"><link rel="icon" href="znachok.svg"></head>
+<body data-screen="wait">
+
+<nav id="menu"><p id="logo"><i data-i="logo"></i>AirMouse</p>
+  <button id="n-home"><i data-i="house"></i>Обзор</button><button id="n-cam"><i data-i="camera"></i>Камера</button><button id="n-gest"><i data-i="pointer"></i>Жесты</button><button id="n-gaze"><i data-i="eye"></i>Взгляд</button><button id="n-again"><i data-i="aim"></i>Калибровка</button><hr><button id="n-set"><i data-i="gear"></i>Настройки</button>
+</nav>
+
+<main id="mode">
+  <div class="lang two-way" role="radiogroup" aria-label="Язык"><button role="radio" data-lang="ru">Русский</button><button role="radio" data-lang="en">English</button></div>
+  <p class="logo2"><i data-i="logo"></i>AirMouse</p><h1>Чем управлять?</h1>
+  <div class="two">
+    <button data-mode="hand"><span class="art" data-art="hand"></span><b>Только рука</b><span>Рука ведёт курсор и щёлкает</span></button>
+    <button data-mode="gaze"><span class="art" data-art="both"></span><b>Рука и взгляд</b><span>Посмотри на место и поведи туда руку: курсор перескочит ближе</span></button>
+  </div>
+  <p class="soft">Переключить можно в любой момент: кнопкой в окне или клавишей <kbd class="k-mode">F7</kbd>. Видео никуда не сохраняется.</p>
+</main>
+
+<main id="work">
+  <header><h1>Обзор</h1><p id="seen"><span id="st-hand" class="st"></span><span id="st-eye" class="st g"></span></p></header>
+  <div class="screen"><div class="slot"></div><p id="now" aria-live="polite"></p><button id="n-cam2"><i data-i="camera"></i><span id="cam-name"></span></button></div>
+  <div class="eye-slot"><section id="eye-box" hidden><p id="eye-text"></p><button id="eye-two" class="line"></button><button id="eye-go" class="big small"></button></section></div>
+  <div class="row"><div><p class="soft" id="l-mode">Режим управления</p><div id="modes" role="radiogroup" aria-labelledby="l-mode"><button role="radio" data-mode="hand"><i data-i="hand"></i>Только рука</button><button role="radio" data-mode="gaze"><i data-i="eye"></i>Рука и взгляд</button></div></div>
+    <button id="switch" class="big"><i data-i="play"></i><i data-i="pause"></i><span>Включить управление</span><kbd></kbd></button></div>
+  <div id="keys"><div data-key="left" data-how="большой и указательный"><i data-i="left"></i><b>Левая</b><span>большой и указательный</span></div><div data-key="right" data-how="большой и средний"><i data-i="right"></i><b>Правая</b><span>большой и средний</span></div><div data-key="wheel" data-how="два пальца: показать и убрать"><i data-i="wheel"></i><b>Колёсико</b><span>два пальца: показать и убрать</span></div></div>
+</main>
+
+<main id="cam">
+  <header><h1>Камера</h1><div class="steps"></div></header>
+  <div class="cols"><div class="screen"><div class="slot"></div></div>
+    <div class="fields"><h2>Устройство</h2><div id="cams" role="radiogroup" aria-label="Камера"></div><button id="again" class="plain">Обновить список</button>
+      <h2>Где она стоит?</h2><div id="places" role="radiogroup" aria-label="Где стоит камера"></div></div></div>
+  <section id="wire" hidden><b>Телефон Android 12 или новее, по проводу, без Camo</b><div id="w-adb" hidden><p>Для этого нужна бесплатная программа Google, один раз. Остальным камерам она не нужна.</p><ol><li>Скачай «Platform-Tools for Windows»: <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noreferrer">developer.android.com/tools/releases/platform-tools</a></li><li>Открой скачанный архив и найди в нём файлы adb.exe, AdbWinApi.dll и AdbWinUsbApi.dll.</li><li>Скопируй их в папку adb, она лежит рядом с AirMouse.exe. Потом нажми «Готово, файлы на месте».</li></ol></div><div id="w-usb"><p>Картинка идёт прямо в программу, поэтому опаздывает меньше. Приложение на телефон не ставится: программа кладёт один временный файл scrcpy, снимает камерой и потом его стирает.</p><p>Нужна «Отладка по USB». Она даёт компьютеру много прав над телефоном, поэтому включай её только для своего компьютера. Когда камера больше не нужна, выключи её там же.</p><p>Как включить: в настройках телефона открой «О телефоне» и семь раз нажми «Номер сборки» (на Xiaomi «Версия ОС»). Потом в «Для разработчиков» включи «Отладка по USB». Вставь провод и нажми на телефоне «Разрешить».</p></div><p id="w-say" class="warn"></p><p class="go"><button id="w-go" class="big small">Согласен, искать телефон</button><button id="w-no" class="plain">Не надо</button></p></section>
+  <h2>Проверка</h2><div class="rows two-up"><ul id="see"></ul><ul id="tips"></ul></div>
+  <div class="rows"><p>Разрешение и частота<output id="c-size"></output></p><label for="dots">Показывать точки руки<input id="dots" type="checkbox"></label></div>
+  <p class="foot"><button class="back line">Назад</button><button id="cam-any" class="plain" hidden>Продолжить всё равно</button><button id="cam-go" class="big" disabled>Дальше</button></p>
+</main>
+
+<main id="zhesty">
+  <header><h1>Жесты</h1></header>
+  <div class="cols even"><div id="list"><button data-show="move"><i data-i="move"></i><b>Движение курсора</b><span>Раскрытая ладонь</span></button><button data-show="left"><i data-i="left"></i><b>Левый щелчок</b><span>Большой и указательный</span></button><button data-show="right"><i data-i="right"></i><b>Правый щелчок</b><span>Большой и средний</span></button><button data-show="wheel"><i data-i="wheel"></i><b>Щелчок колёсиком</b><span>Показать два пальца и убрать</span></button><button data-show="drag"><i data-i="hand"></i><b>Перетаскивание</b><span>Держать большой и указательный</span></button><button data-show="both"><i data-i="both"></i><b>Обе кнопки</b><span>Держать одну, коснуться вторым пальцем</span></button><button data-show="roll"><i data-i="roll"></i><b>Прокрутка</b><span>Показать два пальца и потянуть</span></button><button data-show="mhold"><i data-i="wheel"></i><b>Зажать колёсико</b><span>Показать два пальца и подержать</span></button><button data-show="fist"><i data-i="fist"></i><b>Пауза</b><span>Кулак</span></button><button data-show="leap" class="g"><i data-i="eye"></i><b>Перенос взглядом</b><span>Посмотреть и повести рукой</span></button></div>
+    <figure class="panel"><div class="show"><div id="kist" class="kist"></div></div><figcaption><h2 id="g-name"></h2><p id="about"></p><p class="foot"><button id="n-test" class="big"><i data-i="play"></i>Проверить жесты</button></p></figcaption></figure></div>
+</main>
+
+<main id="glaz">
+  <header><h1>Взгляд</h1><p class="st" id="st-eye2"></p></header>
+  <div class="cols even"><div class="panel"><div class="tv"><div id="map" class="map"><i id="m-hand"></i><i id="m-eye" hidden></i></div></div><p class="soft">Кольцо: куда ты смотришь. Стрелка: где курсор.</p><div class="eye-slot"></div>
+      <p class="foot left"><button id="g-on" class="big">Включить взгляд</button><button id="n-eye" class="big">Проверить точность</button><button id="g-cal" class="line">Калибровка взгляда</button></p><p id="log" class="soft"></p></div>
+    <div class="panel"><fieldset id="ways"><legend>Когда перекидывать курсор</legend>
+      <label><input type="radio" name="way" value="A"> <span><b>Посмотрел и повёл рукой</b> Рука постояла, глаза далеко от курсора, рука пошла в ту же сторону</span></label>
+      <label><input type="radio" name="way" value="B"> <span><b>Поднял указательный палец</b> Остальные согнуты. Надёжнее, но это отдельный жест</span></label></fieldset>
+    <div class="tune gz">
+      <label for="g-hold">Сколько держать палец</label><input id="g-hold" type="range" min="0.05" max="0.8" step="0.01"><output for="g-hold"></output>
+      <label for="g-far">Перекидывать, если смотришь дальше</label><input id="g-far" type="range" min="0.05" max="0.6" step="0.01"><output for="g-far"></output>
+      <label for="g-cells">Насколько точно перекидывать</label><select id="g-cells"><option value="auto">Сам, по точности</option><option value="5x4">Мелкие, 5 на 4</option><option value="4x3">Средние, 4 на 3</option><option value="3x2">Крупные, 3 на 2</option></select><output></output>
+      <label for="g-eyes">Какому глазу верить</label><select id="g-eyes"><option value="auto">Сам, по точности</option><option value="both">Обоим</option><option value="right">Правому</option><option value="left">Левому</option></select><output></output>
+      <label for="g-dx">Поправка левее и правее</label><input id="g-dx" type="range" min="-0.15" max="0.15" step="0.005"><output for="g-dx"></output>
+      <label for="g-dy">Поправка выше и ниже</label><input id="g-dy" type="range" min="-0.15" max="0.15" step="0.005"><output for="g-dy"></output>
+    </div>
+    <label class="check"><input id="g-dot" type="checkbox"> <span><b>Показывать, куда я смотрю</b> Жёлтое кольцо на экране. Удобно, чтобы подобрать поправку</span></label>
+    <label class="check"><input id="aside" type="checkbox"> <span><b>Не щёлкать, когда смотрю мимо экрана</b> <span id="aside-more"></span></span></label>
+    <p class="go"><button id="g-undo" class="line">Вернуть как было</button><button id="g-usual" class="line">Обычные настройки</button></p></div></div>
+</main>
+
+<main id="ruka">
+  <header><h1>Калибровка руки</h1><div class="steps"></div></header>
+  <div class="panel cols even"><div class="left"><div id="r-art"></div><h2 id="r-title">Рука</h2><p id="r-text" class="lead"></p><div id="r-bar"><i></i></div><p id="r-why" class="warn"></p><div id="r-out"></div></div>
+    <div class="right"><div class="screen"><div class="slot"></div></div></div>
+    <p class="foot"><button class="back line">Назад</button><button id="r-usual" class="line" hidden></button><button id="r-skip" class="plain">Пропустить</button><button id="r-go" class="big">Начать</button></p></div>
+</main>
+
+<main id="vzglyad">
+  <header><h1>Калибровка взгляда</h1><div class="steps"></div></header>
+  <div class="panel cols even"><div class="left"><div class="tv"><div class="grid"><i></i></div></div><h2 id="v-title">Взгляд</h2><p id="v-text" class="lead"></p><p id="v-warn" class="warn"></p><div class="rec-slot"></div></div>
+    <div class="right"><div class="screen"><div class="slot"></div></div><ul id="see2"></ul>
+      <div id="v-kinds"><p><b>Быстрая</b><span>Меньше двух минут, три позы. Подойдёт, чтобы попробовать</span><button id="v-fast" class="line">Начать быструю</button></p><p><b>Точная</b><span>Около 5 минут с паузами, шесть поз: откинулся, ближе, дальше, левее, правее, как удобно</span><button id="v-go" class="big">Начать точную</button></p></div></div>
+    <p class="foot"><button class="back line">Назад</button><button id="v-skip" class="plain">Пока без взгляда</button></p></div>
+</main>
+
+<main id="itog">
+  <header><h1>Калибровка взгляда</h1><div class="steps"></div></header>
+  <div class="panel cols even"><div class="left"><h2 id="i-title"></h2><p id="i-text" class="lead"></p><dl id="i-nums"></dl><ul id="i-more"></ul></div>
+    <div class="right"><h2>Где взгляд точный</h2><div class="tv"><div id="i-map" class="map"></div></div><p class="soft">Крестик: где была точка проверки. Кольцо: куда попал взгляд.</p></div>
+    <p class="foot"><button id="i-two" class="line"></button><button id="i-weak" class="line" hidden>Добрать точки</button><button id="i-go" class="big"></button></p></div>
+</main>
+
+<main id="set">
+  <header><h1>Настройки</h1></header>
+  <div class="cols even"><div>
+      <h2>Мышь</h2><div class="rows">
+        <label for="speed">Скорость курсора<input id="speed" type="range" min="0.4" max="2.4" step="0.05"><output id="o-speed"></output></label>
+        <label for="scroll">Скорость прокрутки<input id="scroll" type="range" min="0.3" max="2.5" step="0.05"><output id="o-scroll"></output></label>
+        <label for="hold">Сколько держать два пальца, чтобы зажать колёсико<input id="hold" type="range" min="0.6" max="3" step="0.1"><output id="o-hold"></output></label>
+        <label for="flip">Поменять лево и право<input id="flip" type="checkbox"></label></div>
+      <h2>Windows</h2><label class="check" id="l-admin"><input id="admin" type="checkbox"> <span><b>Работать в окнах администратора</b> <span class="soft">Например, в диспетчере задач. Windows спросит разрешение сейчас и при каждом запуске программы</span></span></label><p id="admin-say" class="warn"></p>
+      <h2>Клавиши</h2><div class="rows">
+        <label for="k-pause">Включить и выключить управление<select id="k-pause"></select></label>
+        <label for="k-mode">Сменить режим<select id="k-mode"></select></label>
+        <label for="k-false">Рука ошиблась<select id="k-false"></select></label></div></div>
+    <div><h2>Язык</h2><div class="lang two-way" role="radiogroup" aria-label="Язык"><button role="radio" data-lang="ru">Русский</button><button role="radio" data-lang="en">English</button></div>
+      <h2>Окошко поверх окон</h2><div id="okno"><div id="desk" role="radiogroup" aria-label="Угол экрана"><button role="radio" data-k="tl" aria-label="Слева вверху"></button><button role="radio" data-k="tr" aria-label="Справа вверху"></button><button role="radio" data-k="bl" aria-label="Слева внизу"></button><button role="radio" data-k="br" aria-label="Справа внизу"></button></div>
+      <div id="o-set"><label class="check"><input id="o-show" type="checkbox"> <span>Показывать</span></label><label for="o-size">Размер</label><input id="o-size" type="range" min="150" max="480" step="10"></div></div>
+      <h2>Обновление</h2><div id="up"><p><b id="up-ver"></b><button id="up-go" class="line"></button></p><p id="up-say" class="soft"></p><p id="up-new" hidden></p><div id="up-bar" hidden><i></i></div><button id="up-back" class="plain" hidden>Вернуть прежнюю версию</button></div>
+      <div class="rec-slot"></div></div></div>
+  <p class="foot"><button id="s-back" class="big">Готово</button></p>
+</main>
+
+<main id="test"><p id="task"><span id="t-text"></span><button id="t-stop" class="line">Закончить проверку</button></p><div id="field"></div></main>
+
+<footer id="status"><span id="where" class="st"></span><span id="today"></span><button id="n-false"><i data-i="flag"></i><span></span></button><span id="fps"></span><span id="lag"></span></footer>
+
+<section id="rec" hidden><h2>Видео для проверки</h2><p id="rec-text"></p><p class="go"><button id="rec-go" class="line">Записать видео</button><button id="rec-del" class="plain" hidden>Удалить все видео</button></p></section>
+<figure id="mirror"><img id="live" alt=""><canvas id="bones" width="1280" height="720"></canvas><figcaption id="trouble" hidden></figcaption></figure>
+<div id="stage" hidden><div id="s-words"><div id="s-art"></div><p id="s-big"></p><p id="s-more"></p></div><div id="s-dot" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" class="rim"/><circle cx="32" cy="32" r="21" class="ball"/><circle cx="32" cy="32" r="25" class="ring"/><circle cx="32" cy="32" r="25" class="fill" pathLength="100"/><circle cx="32" cy="32" r="8.5" class="eye"/><circle cx="32" cy="32" r="3.6" class="mid"/></svg></div><p id="s-rec" hidden>Идёт запись</p><p id="s-hint"></p></div>
+<div id="dead" role="alert" hidden></div>
+<script type="module" src="app.js"></script></body></html>

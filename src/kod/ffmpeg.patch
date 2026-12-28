@@ -1,0 +1,12 @@
+--- a/libavcodec/Makefile
++++ b/libavcodec/Makefile
+@@ -26,6 +26,9 @@
+           videotoolbox.h                                                \
+           vorbis_parser.h                                               \
+ 
++# RUKA: без него одна h264 не собирается
++OBJS-yes += aom_film_grain.o
++
+ OBJS = ac3_parser.o                                                     \
+        adts_parser.o                                                    \
+        allcodecs.o                                                      \

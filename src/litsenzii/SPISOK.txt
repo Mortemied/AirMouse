@@ -1,0 +1,15 @@
+Чужие бесплатные части, из которых собрана программа. Полные тексты лицензий ниже и в папках adb и web
+Third-party software used in AirMouse. Full licence texts are below and in the adb and web folders
+
+MediaPipe 1.5.0 (libmediapipe.dll, dxcompiler.dll, модели hand_landmarker.task и face_landmarker.task / libraries and models): Google, Apache 2.0. Файлы не изменены / unmodified. https://github.com/google-ai-edge/mediapipe
+OpenCV 5.1.0 внутри AirMouse.exe / linked into AirMouse.exe: Apache 2.0. Изменён файл / modified file: modules/videoio/src/cap_msmf.cpp, см. / see src/kod/opencv.patch
+  вместе с ним / together with libjpeg-turbo (this software is based in part on the work of the Independent JPEG Group), libpng, zlib, HarfBuzz
+FFmpeg 7.1.1 (avcodec-61.dll, avutil-59.dll): LGPL 2.1 or later. Изменена одна строка в libavcodec/Makefile / one line changed in libavcodec/Makefile. Исходник, изменение и команда сборки лежат в выпуске / source, change and build command are in the release: https://github.com/Mortemied/AirMouse, src/ffmpeg-7.1.1.tar.gz, src/kod/SBORKA.md
+  Эти две dll можно заменить своей сборкой той же версии. Разбирать AirMouse.exe для отладки такой замены разрешено / You may replace these two DLLs with your own build of the same version and reverse engineer AirMouse.exe to debug such changes
+Eigen: MPL 2.0, https://gitlab.com/libeigen/eigen/-/tree/3147391d946bb4b6c68edd901f2add6ac1f31f8c
+JSON for Modern C++ 3.11.3, Niels Lohmann: MIT
+MinGW-w64 winpthread (libwinpthread-1.dll), библиотеки GCC / GCC runtime libraries: лицензии ниже / licences below
+adb (Google, Android SDK Platform-Tools) в выпуск не входит, человек скачивает его сам / is not included in the release, users download it themselves: https://developer.android.com/tools/releases/platform-tools
+scrcpy-server 5.2, папка / folder adb: Genymobile, Romain Vimont, Apache 2.0, не изменён / unmodified, https://github.com/Genymobile/scrcpy
+Шрифт / Font Golos: OFL 1.1. Значки / Icons Lucide: ISC, MIT. Папка / folder web
+Рисунки кисти / Hand pictures: WebXR Input Profiles, generic-hand, Amazon, MIT, папка / folder web/kisti
